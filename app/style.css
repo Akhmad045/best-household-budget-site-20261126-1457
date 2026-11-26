@@ -146,7 +146,9 @@ a:hover { color: var(--terra); }
   .brand-name { font-size: 22px; }
   .month-pick { margin-left: 0; width: 100%; }
   .month-pick select { flex: 1; }
+  .nav { display: flex; gap: 4px; margin-top: 12px; overflow-x: auto; padding-bottom: 0; }
   .nav a { padding: 8px 10px 10px; font-size: 14px; }
+  .nav { flex-wrap: wrap; overflow-x: visible; }
   .tbl { font-size: 13.5px; }
   .tbl th, .tbl td { padding: 7px 5px; }
   .legend { grid-template-columns: 1fr; }

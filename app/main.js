@@ -108,7 +108,7 @@ viewEl.addEventListener('click', ev => {
   const key = th.getAttribute('data-sort');
   const col = Array.prototype.indexOf.call(th.parentNode.children, th);
   const rows = Array.prototype.slice.call(table.tBodies[0].rows);
-  const num = r => parseFloat(r.cells[col].textContent.replace(/[^0-9.\-]/g, '')) || 0;
+  const num = r => parseFloat(r.cells[col].textContent.replace(/−/g, '-').replace(/[^0-9.\-]/g, '')) || 0;
   // First click: numbers sort largest first, names A to Z; later clicks flip.
   const hadDir = th.getAttribute('data-dir');
   const dir = hadDir ? (hadDir === 'asc' ? -1 : 1) : (key === 'label' ? 1 : -1);

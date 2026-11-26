@@ -98,7 +98,7 @@ function renderIncome(st) {
     kpi('Paydays', '25th &amp; 28th', 'Daniel 25th · Priya 28th') +
     '</div>' +
     '<div class="grid-2"><article class="card"><h2>Income against spending, Jan–Nov</h2>' +
-    '<p class="card-note">Green is money in, terracotta is money out (spending, debt and savings together are never above income — the gap is what is left to budget).</p>' +
+    '<p class="card-note">Green is money in, terracotta is category spending. The gap between the lines also covers the month’s saving, its debt payments and the extra mortgage principal — what is left after all of those is the “left to budget” figure on the dashboard.</p>' +
     lineChart(
       { name: 'Income', color: '#1e4634', labels: labels, values: MONTHS.map(x => x.income) },
       { name: 'Spending', color: '#c96f4a', labels: labels, values: MONTHS.map(x => spentTotal(x)) }, 620) +
@@ -134,11 +134,11 @@ function renderSpending(st) {
     budgetBars(rows, 620);
   return '<section class="page-head"><h1>Spending by category</h1>' +
     '<p class="lede">' + esc(m.label) + ': <strong>' + money(s.spent) + '</strong> spent against a <strong>' + money(budgetTotal()) + '</strong> plan — ' +
-    '<strong class="over">' + money(Math.abs(s.spent - budgetTotal())) + ' over</strong>. ' + overRows.length + ' categories ran over (' + money(overTotal) + ' combined); the rest came in ' + money(underTotal) + ' under.</p></section>' +
+    '<strong class="' + (s.spent > budgetTotal() ? 'over' : 'under') + '">' + money(Math.abs(s.spent - budgetTotal())) + ' ' + (s.spent > budgetTotal() ? 'over' : 'under') + '</strong>. ' + overRows.length + ' categor' + (overRows.length === 1 ? 'y' : 'ies') + ' ran over (' + money(overTotal) + ' combined); the rest came in ' + money(underTotal) + ' under.</p></section>' +
     '<div class="kpi-row">' +
     kpi('Spent', money(s.spent), esc(m.label), s.spent > budgetTotal() ? 'warn' : '') +
     kpi('Budget', money(budgetTotal()), 'same plan every month') +
-    kpi('Over budget', money(overTotal), overRows.map(r => r.label).join(', '), 'warn') +
+    kpi('Over budget', money(overTotal), overRows.length ? overRows.map(r => r.label).join(', ') : 'nothing ran over', overTotal > 0 ? 'warn' : 'good') +
     kpi('Under budget', money(underTotal), 'saved against the plan', 'good') +
     '</div>' +
     '<article class="card"><div class="card-head"><h2>' + (st.spendView === 'chart' ? 'Budget against actual' : 'Category table') + '</h2>' +
@@ -149,7 +149,7 @@ function renderSpending(st) {
     '<article class="card"><h2>What drove the overspend</h2><p>' +
     (overRows.length
       ? 'In ' + esc(m.label) + ' the household spent more than planned on <strong>' + overRows.map(r => esc(r.label) + ' (+' + money(r.actual - r.budget) + ')').join(', ') + '</strong>. ' +
-        'Groceries ran over because of the pantry stock-up on 25 November ($206.60); dining out because of Daniel’s birthday dinner ($72.35); transport because of the oil change ($128). ' +
+        'Groceries ran over because of the pantry stock-up on 25 November ($206.60); dining out because of Daniel’s birthday dinner ($72.35); transport because the monthly car-insurance payment ($186) and the oil change ($128) both landed in November. ' +
         'The plan for December keeps groceries at $900 and dining at $380, and the “left to budget” cushion absorbs the difference — nothing was borrowed.'
       : 'Nothing ran over budget in ' + esc(m.label) + '.') +
     '</p></article>';
@@ -157,7 +157,8 @@ function renderSpending(st) {
 
 function renderBills(st) {
   const paid = BILLS.filter(b => b.status === 'paid' || st.billsPaid[b.name]);
-  const due = BILLS.filter(b => b.status === 'due' && !st.billsPaid[b.name]);
+  const due = BILLS.filter(b => b.status === 'due' && !st.billsPaid[b.name])
+    .sort((a, b) => parseInt(a.due, 10) - parseInt(b.due, 10));
   const dueTotal = due.reduce((a, b) => a + b.amount, 0);
   const activeSubs = SUBSCRIPTIONS.filter(x => !st.subsPaused[x.name]);
   const pausedSubs = SUBSCRIPTIONS.filter(x => st.subsPaused[x.name]);
@@ -176,7 +177,8 @@ function renderBills(st) {
   };
   return '<section class="page-head"><h1>Bills &amp; subscriptions</h1>' +
     '<p class="lede">Everything the household owes in November, and when. <strong>' + money(dueTotal) + '</strong> is still due before the month ends; ' +
-    'subscriptions cost <strong>' + money2(subTotal) + ' a month</strong>' + (pausedSubs.length ? ' (' + pausedSubs.length + ' paused, saving ' + money2(pausedSubs.reduce((a, x) => a + x.amount, 0)) + '/mo)' : '') + '.</p></section>' +
+    'subscriptions cost <strong>' + money2(subTotal) + ' a month</strong>' + (pausedSubs.length ? ' (' + pausedSubs.length + ' paused, saving ' + money2(pausedSubs.reduce((a, x) => a + x.amount, 0)) + '/mo)' : '') + '. ' +
+    'Figures on this page are for November 2026 — the month picker above applies to Dashboard, Income and Spending. The gym membership appears under subscriptions, not twice.</p></section>' +
     '<div class="kpi-row">' +
     kpi('Still due', money(dueTotal), due.length + ' bill' + (due.length === 1 ? '' : 's') + ' open', due.length ? 'warn' : 'good') +
     kpi('Paid this month', money(paid.reduce((a, b) => a + b.amount, 0)), paid.length + ' of ' + BILLS.length + ' bills') +
@@ -203,7 +205,8 @@ function renderSavings(st) {
   const monthly = GOALS.reduce((a, g) => a + g.monthly, 0);
   return '<section class="page-head"><h1>Savings goals</h1>' +
     '<p class="lede">Four goals, <strong>' + money(totalSaved) + '</strong> saved toward <strong>' + money(totalTarget) + '</strong> in total. ' +
-    'The household puts aside <strong>' + money(monthly) + ' a month</strong> automatically, the day after each payday.</p></section>' +
+    'The household puts aside <strong>' + money(monthly) + ' a month</strong> automatically, the day after each payday. ' +
+    'Figures on this page are current for November 2026 — the month picker above applies to Dashboard, Income and Spending.</p></section>' +
     '<div class="kpi-row">' +
     kpi('Saved so far', money(totalSaved), Math.round(totalSaved / totalTarget * 100) + '% of all goals', 'good') +
     kpi('Monthly saving', money(monthly), 'automatic, after payday') +
@@ -236,7 +239,8 @@ function renderDebt(st) {
   const interestSaved = base.interest - withExtra.interest;
   return '<section class="page-head"><h1>Debt payoff</h1>' +
     '<p class="lede">Three debts, <strong>' + money(DEBTS.reduce((a, d) => a + d.balance, 0)) + '</strong> owed in total — almost all of it the mortgage. ' +
-    'The household pays the minimum on everything, then sends every spare dollar to the highest-rate debt first: the credit card.</p></section>' +
+    'The household pays the minimum on everything, then sends every spare dollar to the highest-rate debt first: the credit card. ' +
+    'Balances are current for November 2026 — the month picker above applies to Dashboard, Income and Spending.</p></section>' +
     '<div class="kpi-row">' +
     kpi('Total owed', money(DEBTS.reduce((a, d) => a + d.balance, 0)), 'mortgage ' + money(DEBTS[0].balance)) +
     kpi('Monthly payments', money(DEBTS.reduce((a, d) => a + d.payment, 0)), 'mortgage + car + card minimum') +
@@ -306,7 +310,7 @@ function renderTransactions(st) {
     '<label>Category <select name="cat">' + CATEGORIES.map(c => '<option value="' + c.id + '">' + esc(c.label) + '</option>').join('') + '</select></label>' +
     '<label>Amount ($) <input type="number" name="amount" min="0.01" step="0.01" placeholder="0.00" required></label>' +
     '<button class="btn" type="submit">Add transaction</button></form>' +
-    '<p class="card-note">Added rows appear at the top of the list (newest first) and count toward the totals and the CSV download.</p></article>';
+    '<p class="card-note">Added rows are kept for this visit only; they count toward this list’s totals and the CSV download, not toward the recorded month totals on the Dashboard and Spending pages.</p></article>';
 }
 
 function renderReports(st) {
@@ -319,12 +323,12 @@ function renderReports(st) {
   const nov = monthById('2026-11');
   const overCats = CATEGORIES.map((c, i) => ({ label: c.label, over: nov.cats[i] - BUDGET[i] }))
     .filter(r => r.over > 0).sort((a, b) => b.over - a.over);
-  const trend = '<p class="card-note">Income (green) against spending (terracotta), January to November 2026. Income stays above spending every month — that gap is the savings.</p>' +
+  const trend = '<p class="card-note">Income (green) against category spending (terracotta), January to November 2026. Income stays above spending every month — that gap is what the month’s saving, its debt payments and the leftover come out of.</p>' +
     lineChart(
       { name: 'Income', color: '#1e4634', labels: labels, values: MONTHS.map(x => x.income) },
       { name: 'Spending', color: '#c96f4a', labels: labels, values: MONTHS.map(x => spentTotal(x)) }, 620) +
     '<p class="legend-line"><span class="swatch" style="background:#1e4634"></span> Income &nbsp; <span class="swatch" style="background:#c96f4a"></span> Spending</p>';
-  const savings = '<p class="card-note">Share of income saved each month. The household’s rule is 20% or better; every month of 2026 cleared it.</p>' +
+  const savings = '<p class="card-note">Share of income saved each month. The household’s rule is 20% or better; ten of the eleven months cleared it — July dipped to 19.7%, the summer-holiday month.</p>' +
     columnChart(rates, labels, '#2e7d5b', 620);
   return '<section class="page-head"><h1>Reports &amp; insights</h1>' +
     '<p class="lede">Eleven months of the household’s money, summed up. Average spending <strong>' + money(avgSpent) + ' a month</strong>, ' +

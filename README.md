@@ -16,10 +16,10 @@ Eight sections, each reached by a link, with real internally-consistent figures 
 - **Bills & subscriptions** — November bills with due dates and mark-paid buttons, and subscriptions that can be paused (the monthly total updates at once).
 - **Savings goals** — four goals with progress bars, months-to-finish and an “Add $100 now” button that moves the bar.
 - **Debt payoff** — mortgage, car loan and credit card, plus an extra-payment slider that recomputes the payoff month-by-month.
-- **Transactions** — all 69 November transactions ($6,172.00 — exactly the month’s spending), with search, category filter, sorting, an add-transaction form and a CSV download.
+- **Transactions** — all 70 November transactions ($6,358.00 — exactly the month’s spending), with search, category filter, sorting, an add-transaction form and a CSV download.
 - **Reports & insights** — 11-month trends, savings rate by month, and four written insights drawn from the figures, plus how the figures are kept.
 
-The figures reconcile: the 69 November transactions add up to the November category totals exactly, and income − spending − debt payments − savings − extra mortgage principal = the “left to budget” figure shown on the dashboard.
+The figures reconcile: the 70 November transactions add up to the November category totals exactly, and income − spending − debt payments − savings − extra mortgage principal = the “left to budget” figure shown on the dashboard.
 
 ## Running it
 

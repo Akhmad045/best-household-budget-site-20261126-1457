@@ -44,7 +44,7 @@ const MONTHS = [
   { id: '2026-08', label: 'August 2026', income: 11760, saved: 2700, cats: [2150, 930, 500, 310, 410, 240, 300, 460, 180, 250, 112, 210] },
   { id: '2026-09', label: 'September 2026', income: 11640, saved: 2800, cats: [2150, 910, 490, 295, 390, 230, 290, 450, 175, 245, 110, 205] },
   { id: '2026-10', label: 'October 2026', income: 11830, saved: 2550, cats: [2150, 950, 510, 305, 420, 250, 305, 490, 195, 255, 112, 215] },
-  { id: '2026-11', label: 'November 2026', income: 11680, saved: 2700, cats: [2150, 940, 520, 310, 420, 240, 310, 480, 210, 260, 112, 220] }
+  { id: '2026-11', label: 'November 2026', income: 11680, saved: 2700, cats: [2150, 940, 706, 310, 420, 240, 310, 480, 210, 260, 112, 220] }
 ];
 
 const INCOME_SOURCES = [
@@ -63,7 +63,6 @@ const BILLS = [
   { name: 'Internet — fibre 500 Mb', amount: 79.00, due: '8 Nov', status: 'paid', kind: 'Utilities' },
   { name: 'Electricity — City Power', amount: 142.00, due: '12 Nov', status: 'paid', kind: 'Utilities' },
   { name: 'Water & sewerage', amount: 68.00, due: '15 Nov', status: 'paid', kind: 'Utilities' },
-  { name: 'Gym — family membership', amount: 45.00, due: '18 Nov', status: 'paid', kind: 'Health' },
   { name: 'Car loan — Willowbank Bank', amount: 385.00, due: '30 Nov', status: 'due', kind: 'Debt' },
   { name: 'Mobile phones — two lines', amount: 120.00, due: '28 Nov', status: 'due', kind: 'Utilities' }
 ];
@@ -85,13 +84,15 @@ const GOALS = [
 ];
 
 const DEBTS = [
-  { id: 'mortgage', name: 'Mortgage — 14 Alder Lane', balance: 312000, apr: 6.1, payment: 2150, note: '28 years 4 months left at the current payment. The $500 extra principal each month cuts about 7 years off it.' },
-  { id: 'carloan', name: 'Car loan — 2022 family car', balance: 11800, apr: 7.4, payment: 385, note: '34 payments left. Paid on the 30th of each month.' },
+  { id: 'mortgage', name: 'Mortgage — 14 Alder Lane', balance: 312000, apr: 6.1, payment: 2150, note: 'About 22 years left at the current payment. The $500 extra principal each month cuts about 7 years off it.' },
+  { id: 'carloan', name: 'Car loan — 2022 family car', balance: 11800, apr: 7.4, payment: 385, note: '35 payments left. Paid on the 30th of each month.' },
   { id: 'card', name: 'Credit card', balance: 1240, apr: 22.9, payment: 150, note: 'Highest rate in the household, so extra payments go here first. Cleared in full most months; November carried a holiday booking.' }
 ];
 
 // November 2026 transactions. Rows per category add up to that category's
-// November actual (see the check in main.js's test notes): total $6,172.00.
+// November actual (see the check in main.js's test notes): total $6,358.00.
+// Transport includes the monthly car-insurance payment ($186), which is why
+// it is the second-biggest category this month.
 const TRANSACTIONS = [
   { date: '2026-11-01', payee: 'Willowbank Bank — mortgage', cat: 'housing', amount: 2150.00 },
   { date: '2026-11-01', payee: 'GreenMart supermarket', cat: 'groceries', amount: 86.40 },
@@ -100,6 +101,7 @@ const TRANSACTIONS = [
   { date: '2026-11-03', payee: 'Pharmacy — prescriptions', cat: 'health', amount: 46.20 },
   { date: '2026-11-04', payee: 'GreenMart supermarket', cat: 'groceries', amount: 112.75 },
   { date: '2026-11-04', payee: 'City transit — monthly passes', cat: 'transport', amount: 120.00 },
+  { date: '2026-11-05', payee: 'Car insurance — annual policy, monthly', cat: 'transport', amount: 186.00 },
   { date: '2026-11-05', payee: 'Riverside Cinema — family film', cat: 'entertainment', amount: 42.00 },
   { date: '2026-11-06', payee: 'School supplies — Maya & Leo', cat: 'kids', amount: 86.00 },
   { date: '2026-11-07', payee: 'Noodle House — takeaway', cat: 'dining', amount: 38.75 },
