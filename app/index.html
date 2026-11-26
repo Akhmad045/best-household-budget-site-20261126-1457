@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Willowbank Budget — the Hart household's budget: income, spending by category, bills, savings goals, debt payoff and every transaction, kept in one place.">
+<link rel="icon" href="data:,">
+<title>Willowbank Budget — The Hart Household</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <a class="brand-name" href="#/"><span class="leaf">❦</span> Willowbank Budget</a>
+    <span class="brand-tag">The Hart household · Daniel &amp; Priya, Maya (9) &amp; Leo (6)</span>
+    <label class="month-pick">Month
+      <select id="month-select" aria-label="Choose a month">
+        <option value="2026-01">January 2026</option>
+        <option value="2026-02">February 2026</option>
+        <option value="2026-03">March 2026</option>
+        <option value="2026-04">April 2026</option>
+        <option value="2026-05">May 2026</option>
+        <option value="2026-06">June 2026</option>
+        <option value="2026-07">July 2026</option>
+        <option value="2026-08">August 2026</option>
+        <option value="2026-09">September 2026</option>
+        <option value="2026-10">October 2026</option>
+        <option value="2026-11" selected>November 2026</option>
+      </select>
+    </label>
+  </div>
+  <nav class="nav" id="nav" aria-label="Sections">
+    <a href="#/">Dashboard</a>
+    <a href="#/income">Income</a>
+    <a href="#/spending">Spending</a>
+    <a href="#/bills">Bills &amp; subscriptions</a>
+    <a href="#/savings">Savings goals</a>
+    <a href="#/debt">Debt payoff</a>
+    <a href="#/transactions">Transactions</a>
+    <a href="#/reports">Reports &amp; insights</a>
+  </nav>
+</header>
+<main class="wrap" id="view"></main>
+<footer class="wrap foot">
+  <p>Willowbank Budget is the Hart household’s own record, kept in this site’s files — income, spending, bills, goals and debt for January to November 2026. Nothing here is fetched from anywhere else, and nothing you type leaves your browser. Figures are the household’s own; the family, the street and the numbers are invented for this site.</p>
+  <p><a href="#/">Dashboard</a> · <a href="#/reports">Reports &amp; insights</a> · Built as a static site: open <code>app/index.html</code> in any browser, no network needed.</p>
+</footer>
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="views.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
